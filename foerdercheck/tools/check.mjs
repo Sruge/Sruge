@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Wartungs-Check für den Förder-Check.
+/* Wartungs-Check für „Steht mir zu?“.
  *
  *   node tools/check.mjs            Datenqualität + Aktualität (offline)
  *   node tools/check.mjs --links    zusätzlich alle Links abrufen
@@ -105,7 +105,7 @@ if (withLinks) {
 
 // Bericht
 const out = [
-  `# Förder-Check – Wartungsbericht ${today.toISOString().slice(0, 10)}`, '',
+  `# Steht mir zu – Wartungsbericht ${today.toISOString().slice(0, 10)}`, '',
   `${B.length} Leistungen · Datenstand ${ctx.DATA_STAND || '?'} · ${Object.keys(RATES).length} Richtwerte`, '',
   `## Fehler (${errors.length})`, ...(errors.length ? errors.map(e => '- ' + e) : ['- keine']), '',
   `## Warnungen (${warns.length})`, ...(warns.length ? warns.map(e => '- ' + e) : ['- keine']), '',

@@ -1,4 +1,4 @@
-# Förder-Check (MVP)
+# Steht mir zu? (stehtmirzu.at)
 
 Findet mit wenigen Eckdaten heraus, welche staatlichen Leistungen in **Österreich** oder **Deutschland**
 in Frage kommen – und führt direkt zur offiziellen Antragsseite.

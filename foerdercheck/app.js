@@ -168,7 +168,7 @@
 
   function asText() {
     const p = profile();
-    const lines = [`Förder-Check (${p.country === 'AT' ? 'Österreich' : 'Deutschland'}, ${p.region}) – unverbindliche Einschätzung`, ''];
+    const lines = [`Steht mir zu (${p.country === 'AT' ? 'Österreich' : 'Deutschland'}, ${p.region}) – unverbindliche Einschätzung`, ''];
     BENEFITS.filter(b => state.selected.includes(b.id) && b.pre(p)).forEach(b => {
       const { lv, reasons } = evaluate(b, p);
       lines.push(`${b.name}: ${STAMP[lv]}`, ...reasons.map(r => '  – ' + r), `  Antrag: ${applyOf(b, p).url}`, '');

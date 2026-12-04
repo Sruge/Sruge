@@ -1,4 +1,4 @@
-# Wartungsplan: Förder-Check aktuell halten
+# Wartungsplan: „Steht mir zu?“ aktuell halten
 
 Förderungen ändern sich ständig: Jahreswerte jeden Jänner, Förderprogramme mit Budgetdeckel oft
 innerhalb von Wochen. Der Plan hat drei Ebenen: **Struktur**, die Veraltetes sichtbar macht,
@@ -27,7 +27,7 @@ innerhalb von Wochen. Der Plan hat drei Ebenen: **Struktur**, die Veraltetes sic
 
 Der Workflow `.github/workflows/foerdercheck-wartung.yml` läuft **am 1. jedes Monats**, zusätzlich **am
 2. Jänner** und bei jeder Änderung unter `foerdercheck/`. Bei einem Fehler wird das Issue
-**„Förder-Check: Wartung nötig“** angelegt bzw. um den neuen Bericht ergänzt. Wer das Repo beobachtet,
+**„Steht mir zu: Wartung nötig“** angelegt bzw. um den neuen Bericht ergänzt. Wer das Repo beobachtet,
 bekommt eine Mail.
 
 > Erwartet: Am 1. Jänner 2027 wird der Check rot. Die meisten Jahreswerte 2026 laufen am 31.12.2026 ab.
