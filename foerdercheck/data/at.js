@@ -503,7 +503,7 @@
   /* ============ Vorhaben: Bauen und Kaufen ============ */
 
   const WBF = {
-    'Burgenland': 'https://www.burgenland.at/themen/wohnen/wohnbaufoerderung/foerderung-neubau-eigenheim/',
+    'Burgenland': 'https://www.burgenland.at/fileadmin/user_upload/Downloads/Wohnbaufoerderung/2026/Broschuere_Neubau_2026.pdf',
     'Kärnten': `${OE}/themen/bauen_und_wohnen/bauen/3/Seite.2260404.html`,
     'Niederösterreich': 'https://www.noe.gv.at/noe/bauen-neubau/eigenheim_reihenhaus.html',
     'Oberösterreich': 'https://www.land-oberoesterreich.gv.at/261502.htm',
@@ -537,7 +537,7 @@
     apply: { url: `${OE}/themen/bauen_und_wohnen/bauen/3/Seite.2260411.html`, label: 'Wohnbauförderung (oesterreich.gv.at)', online: false },
     applyFor: p => WBF[p.region] && { url: WBF[p.region], label: `Wohnbauförderung ${p.region}`, online: false },
     info: `${OE}/themen/bauen_und_wohnen/bauen/3/Seite.2260411.html`,
-    src: [...Object.values(WBF), 'https://www.burgenland.at/fileadmin/user_upload/Downloads/Wohnbaufoerderung/2026/Broschuere_Neubau_2026.pdf'],
+    src: Object.values(WBF),
   });
 
   B({
@@ -729,7 +729,7 @@
     },
     apply: { url: 'https://www.arbeiterkammer.at/fachkraeftestipendium', label: 'Infos (Antrag beim AMS)', online: false },
     info: 'https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/stipendien/fachkraeftestipendium_1.html',
-    src: ['https://www.ams.at/content/dam/ifg-ver%C3%B6ffentlichungen/001_bgs/001_brl_fks.pdf', 'https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/stipendien/fachkraeftestipendium_1.html'],
+    src: ['https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/stipendien/fachkraeftestipendium_1.html'],
   });
 
   const BILD = {
