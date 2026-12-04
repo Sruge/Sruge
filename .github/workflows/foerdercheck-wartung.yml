@@ -1,0 +1,45 @@
+name: Förder-Check Wartung
+
+# Prüft monatlich (und bei jeder Änderung) Links, Prüfdaten und abgelaufene Richtwerte.
+# Bei Problemen wird ein Issue „Förder-Check: Wartung nötig“ angelegt bzw. aktualisiert.
+on:
+  schedule:
+    - cron: '17 5 1 * *'      # am 1. jedes Monats
+    - cron: '17 5 2 1 *'      # zusätzlich am 2. Jänner (neue Jahreswerte)
+  push:
+    paths: ['foerdercheck/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Daten und Links prüfen
+        id: check
+        run: node foerdercheck/tools/check.mjs --links --report report.md
+        continue-on-error: true
+      - name: Bericht in die Zusammenfassung
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Issue anlegen oder aktualisieren
+        if: steps.check.outcome == 'failure' && github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Förder-Check: Wartung nötig"
+          num=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq ".[] | select(.title==\"$title\") | .number" | head -1)
+          if [ -n "$num" ]; then
+            gh api "repos/${{ github.repository }}/issues/$num/comments" -F body=@report.md > /dev/null
+          else
+            gh api "repos/${{ github.repository }}/issues" -f title="$title" -F body=@report.md > /dev/null
+          fi
+      - name: Fehlschlag melden
+        if: steps.check.outcome == 'failure'
+        run: exit 1

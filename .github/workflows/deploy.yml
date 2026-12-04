@@ -25,6 +25,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Förder-Check mitveröffentlichen (unter /foerdercheck/)
+        run: |
+          mkdir -p dist/foerdercheck
+          cp -r foerdercheck/index.html foerdercheck/app.js foerdercheck/style.css foerdercheck/data dist/foerdercheck/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
