@@ -503,21 +503,21 @@
   /* ============ Vorhaben: Bauen und Kaufen ============ */
 
   const WBF = {
-    'Burgenland': 'https://www.burgenland.at/themen/wohnen/wohnbaufoerderung/',
+    'Burgenland': 'https://www.burgenland.at/themen/wohnen/wohnbaufoerderung/foerderung-neubau-eigenheim/',
     'Kärnten': `${OE}/themen/bauen_und_wohnen/bauen/3/Seite.2260404.html`,
     'Niederösterreich': 'https://www.noe.gv.at/noe/bauen-neubau/eigenheim_reihenhaus.html',
-    'Oberösterreich': 'https://www.land-oberoesterreich.gv.at/wohnbaufoerderung.htm',
+    'Oberösterreich': 'https://www.land-oberoesterreich.gv.at/261502.htm',
     'Salzburg': 'https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbaufoerderung',
     'Steiermark': 'https://www.wohnbau.steiermark.at',
     'Tirol': 'https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/',
     'Vorarlberg': 'https://vorarlberg.at/-/foerderungsrichtlinien-der-abteilung-wohnbaufoerderung',
-    'Wien': 'https://wohnbaufoerderung.wien.gv.at',
+    'Wien': 'https://www.wien.gv.at/wohnen/wohnbaufoerderung/foerderungen/',
   };
   B({
     id: 'at-wbf', cat: 'Bauen & Kaufen', plan: 'build',
     name: 'Wohnbauförderung des Bundeslandes',
     what: 'Günstige Landesdarlehen oder Zuschüsse für Bau, Kauf oder Sanierung von Eigenheim und Wohnung – die wichtigste Förderung beim Bauen.',
-    amount: 'je nach Land, z. B. NÖ Darlehen zu 1 % fix über 27,5 oder 34,5 Jahre',
+    amount: 'je nach Land, z. B. NÖ Darlehen zu 1 % fix (27,5 oder 34,5 Jahre), Burgenland 0,9 % über 30 Jahre',
     pre(p) {
       if (!has(p, 'build')) return null;
       return p.income < 3500 * (p.partner ? 1.5 : 1) + p.kids.length * 300 ? [3, 'Einkommen im üblichen Förderbereich (Grenzen je Land).'] : [2, 'Einkommensgrenzen je Land – oft großzügig, prüfen lohnt.'];
@@ -537,7 +537,7 @@
     apply: { url: `${OE}/themen/bauen_und_wohnen/bauen/3/Seite.2260411.html`, label: 'Wohnbauförderung (oesterreich.gv.at)', online: false },
     applyFor: p => WBF[p.region] && { url: WBF[p.region], label: `Wohnbauförderung ${p.region}`, online: false },
     info: `${OE}/themen/bauen_und_wohnen/bauen/3/Seite.2260411.html`,
-    src: Object.values(WBF),
+    src: [...Object.values(WBF), 'https://www.burgenland.at/fileadmin/user_upload/Downloads/Wohnbaufoerderung/2026/Broschuere_Neubau_2026.pdf'],
   });
 
   B({
@@ -715,8 +715,8 @@
   B({
     id: 'at-fks', cat: 'Weiterbildung', plan: 'training',
     name: 'Fachkräftestipendium',
-    what: 'Existenzsicherung während einer Ausbildung in einem Mangelberuf (z. B. Pflege, Technik) – bis zu 3 Jahre.',
-    amount: 'ca. 41 € pro Tag (oder höheres Arbeitslosengeld)',
+    what: 'Existenzsicherung während einer Ausbildung in einem Mangelberuf (MINT, Gesundheit/Soziales, Umwelt) – keine Uni/FH-Studien.',
+    amount: 'mind. 41,00 € pro Tag (oder höheres Arbeitslosengeld), 3 Monate bis 3 Jahre',
     pre(p) { return has(p, 'training') ? [2, 'Für Ausbildungen auf der Liste der Mangelberufe.'] : null; },
     q: [
       { id: 'weeks', t: 'Warst du in den letzten 15 Jahren mind. 4 Jahre (208 Wochen) arbeitslosenversichert beschäftigt?', type: 'yn' },
@@ -728,8 +728,8 @@
       return [L.yes, ['Antrag beim AMS vor Ausbildungsbeginn; Zuverdienst bis zur Geringfügigkeitsgrenze erlaubt.']];
     },
     apply: { url: 'https://www.arbeiterkammer.at/fachkraeftestipendium', label: 'Infos (Antrag beim AMS)', online: false },
-    info: 'https://www.arbeiterkammer.at/fachkraeftestipendium',
-    src: ['https://www.ams.at/content/dam/download/ams-richtlinien/001_fks_rili.pdf', 'https://www.arbeiterkammer.at/fachkraeftestipendium'],
+    info: 'https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/stipendien/fachkraeftestipendium_1.html',
+    src: ['https://www.ams.at/content/dam/ifg-ver%C3%B6ffentlichungen/001_bgs/001_brl_fks.pdf', 'https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/stipendien/fachkraeftestipendium_1.html'],
   });
 
   const BILD = {

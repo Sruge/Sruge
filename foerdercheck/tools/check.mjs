@@ -77,6 +77,10 @@ if (withLinks) {
   for (const r of Object.values(RATES)) (r.src ? [r.src] : []).flat().forEach(u => add(u, 'RATES'));
   const list = [...urls.keys()];
   const check = async u => {
+    const r = await check1(u);
+    return r.status === 0 && r.err !== 'ENOTFOUND' ? check1(u) : r;   // ein zweiter Versuch bei Netzfehlern
+  };
+  const check1 = async u => {
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), 25000);
     try {
       let res = await fetch(u, { method: 'GET', redirect: 'follow', signal: ac.signal,
@@ -90,8 +94,10 @@ if (withLinks) {
       const who = urls.get(r.u).join(', ');
       if (r.status >= 200 && r.status < 400) { linkRows.push(`✓ ${r.status} ${r.u}`); continue; }
       const msg = `${r.u} → ${r.status || r.err} (${who})`;
-      if ([404, 410].includes(r.status) || (r.status === 0 && r.err !== 'Timeout')) errors.push('Link kaputt: ' + msg);
-      else warns.push('Link prüfen: ' + msg);
+      // Fehler nur, wenn die Seite sicher nicht (mehr) existiert. Zeitüberschreitungen, Zertifikats-
+      // und TLS-Probleme (Node prüft strenger als Browser) oder Bot-Sperren sind Warnungen.
+      if ([404, 410].includes(r.status) || r.err === 'ENOTFOUND') errors.push('Link kaputt: ' + msg);
+      else warns.push('Link von Hand prüfen: ' + msg);
       linkRows.push(`✗ ${r.status || r.err} ${r.u}`);
     }
   }
