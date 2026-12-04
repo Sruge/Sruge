@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Förder-Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <p class="kicker">Deutschland · Österreich</p>
+    <h1>Förder-Check</h1>
+    <p class="lead">Ein paar Eckdaten genügen, um zu sehen, welche Beihilfen, Zuschüsse und Befreiungen für dich in Frage kommen – mit Link zum offiziellen Antrag.</p>
+    <ol class="steps" id="steps">
+      <li data-s="1">Eckdaten</li>
+      <li data-s="2">Auswahl</li>
+      <li data-s="3">Prüfung &amp; Antrag</li>
+    </ol>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+
+    <!-- Schritt 1 -->
+    <section id="s1" class="step">
+      <div class="split">
+        <form id="f" class="sheet" autocomplete="off">
+          <fieldset>
+            <legend>Wo lebst du?</legend>
+            <div class="seg" role="radiogroup" aria-label="Land">
+              <label><input type="radio" name="country" value="AT" checked><span>Österreich</span></label>
+              <label><input type="radio" name="country" value="DE"><span>Deutschland</span></label>
+            </div>
+            <label class="fld">Bundesland<select name="region" id="region"></select></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Du und dein Haushalt</legend>
+            <div class="grid2">
+              <label class="fld">Dein Alter<input type="number" name="age" min="14" max="110" inputmode="numeric" required></label>
+              <label class="fld">Partner:in im Haushalt?
+                <select name="partner"><option value="0">nein</option><option value="1">ja</option></select></label>
+              <label class="fld">Kinder im Haushalt<input type="number" name="kidsCount" min="0" max="12" value="0" inputmode="numeric"></label>
+              <label class="fld">Weitere Erwachsene<input type="number" name="otherAdults" min="0" max="10" value="0" inputmode="numeric"></label>
+            </div>
+            <div id="kidAges" class="kids"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Geld und Wohnen</legend>
+            <div class="grid2">
+              <label class="fld">Netto-Einkommen des Haushalts / Monat
+                <span class="eur"><input type="number" name="income" min="0" step="10" inputmode="numeric" required></span>
+                <small>Alle Löhne, Pensionen, Leistungen – ohne Kinder- bzw. Familienbeihilfe</small></label>
+              <label class="fld">Wohnsituation
+                <select name="housing">
+                  <option value="rent">Miete</option><option value="own">Eigentum</option>
+                  <option value="parents">bei den Eltern</option><option value="other">anders (WG, Heim …)</option>
+                </select></label>
+              <label class="fld">Wohnkosten warm / Monat
+                <span class="eur"><input type="number" name="housingCost" min="0" step="10" inputmode="numeric"></span>
+                <small>Miete inkl. Betriebs- und Heizkosten, bzw. Kreditrate</small></label>
+              <label class="fld">Staatsbürgerschaft
+                <select name="cit">
+                  <option value="national">Inland (AT bzw. DE)</option>
+                  <option value="eu">EU / EWR / Schweiz</option>
+                  <option value="third">anderes Land, mit Aufenthaltstitel</option>
+                  <option value="protected">Asyl / Schutzstatus</option>
+                </select></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Was machst du gerade?</legend>
+            <label class="fld">Haupttätigkeit
+              <select name="status">
+                <option value="employed">angestellt</option>
+                <option value="selfemployed">selbstständig</option>
+                <option value="unemployed">arbeitslos / arbeitsuchend</option>
+                <option value="student">Studium / Schule</option>
+                <option value="apprentice">Lehre / Ausbildung</option>
+                <option value="parental">Karenz / Elternzeit</option>
+                <option value="retired">Pension / Rente</option>
+                <option value="other">Haushalt / sonstiges</option>
+              </select></label>
+            <p class="sub">Trifft etwas davon zu? <span class="opt">optional</span></p>
+            <div class="chips">
+              <label><input type="checkbox" name="special" value="pregnant"><span>Schwangerschaft</span></label>
+              <label><input type="checkbox" name="special" value="care"><span>Pflegebedarf im Haushalt</span></label>
+              <label><input type="checkbox" name="special" value="disability"><span>Behinderung / chronisch krank</span></label>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" class="btn primary">Mögliche Leistungen anzeigen</button>
+            <button type="button" class="btn ghost" id="reset">Zurücksetzen</button>
+          </div>
+          <p class="note">Deine Angaben bleiben in deinem Browser – nichts wird gesendet oder gespeichert.</p>
+        </form>
+
+        <aside class="live" aria-live="polite">
+          <div class="live-in">
+            <p class="live-k">Vorschau</p>
+            <p class="big" id="liveNum">–</p>
+            <p id="liveTxt">Fülle Alter und Einkommen aus.</p>
+            <ul id="liveList"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Schritt 2 -->
+    <section id="s2" class="step" hidden>
+      <h2 id="s2h">Das könnte für dich in Frage kommen</h2>
+      <p class="lead2">Grobe Vorprüfung anhand deiner Eckdaten. Wähle aus, was du genauer prüfen möchtest – im nächsten Schritt kommen ein paar Zusatzfragen.</p>
+      <div class="bar">
+        <button class="btn ghost" data-go="1">← Eckdaten ändern</button>
+        <button class="btn ghost" id="selAll">Alle möglichen auswählen</button>
+      </div>
+      <div id="cands"></div>
+      <div class="actions sticky">
+        <button class="btn primary" id="toS3" disabled>Auswahl genauer prüfen</button>
+      </div>
+    </section>
+
+    <!-- Schritt 3 -->
+    <section id="s3" class="step" hidden>
+      <h2>Genauere Prüfung</h2>
+      <p class="lead2">Beantworte die Fragen – die Einschätzung ändert sich sofort. Unbeantwortete Fragen werden zu deinen Gunsten ausgelegt.</p>
+      <div class="bar">
+        <button class="btn ghost" data-go="2">← Auswahl ändern</button>
+        <button class="btn ghost" id="copy">Ergebnis als Text kopieren</button>
+        <span id="copied" class="ok" hidden>Kopiert</span>
+      </div>
+      <div id="sum" class="sum"></div>
+      <div id="checks"></div>
+    </section>
+
+    <p class="disc"><strong>Wichtig:</strong> Dies ist eine unverbindliche Orientierung mit gerundeten Richtwerten (Stand 2026), keine Rechtsberatung. Ob und wie viel du bekommst, entscheidet allein die zuständige Behörde. Im Zweifel: Antrag stellen – eine Ablehnung kostet nichts. Kostenlose Beratung: Arbeiterkammer, Caritas, Volkshilfe (AT) bzw. Sozialverband VdK, Verbraucherzentrale, Caritas (DE).</p>
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
