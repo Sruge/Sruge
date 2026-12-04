@@ -1,7 +1,5 @@
 # NewsGlobe
 
-> Ebenfalls in diesem Repo: **[Förder-Check](foerdercheck/)** – ein MVP, der zeigt, welche staatlichen Förderungen in Österreich und Deutschland in Frage kommen.
-
 A futuristic 3D globe for reading the news by place. Spin and zoom the planet; once you zoom in, the region
 under the crosshair is "locked" and the latest articles published about it appear in the side panel. Filter
 by topic, time window, sort order and language.
