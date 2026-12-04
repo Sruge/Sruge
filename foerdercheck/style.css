@@ -47,6 +47,9 @@ input:focus-visible,select:focus-visible,.btn:focus-visible,.seg input:focus-vis
 .chips input:checked+span{border-color:var(--teal2);background:color-mix(in srgb,var(--teal2) 14%,transparent)}
 .kids{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .kids .fld{width:110px}
+.sub0{margin-top:0!important;color:var(--mute);font-weight:400!important}
+legend .opt{font-family:var(--sans);font-size:14px;font-weight:400}
+.meta{font-size:13px;color:var(--mute);margin:8px 0 0}.meta a{color:inherit}
 .sub{margin:16px 0 8px;font-size:14px;font-weight:500}.opt{color:var(--mute);font-weight:400}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
 .btn{font:600 16px var(--sans);border-radius:10px;padding:12px 20px;min-height:46px;cursor:pointer;border:1.5px solid transparent}

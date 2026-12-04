@@ -10,6 +10,7 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f = $('#f');
+  const fmtMonth = s => { if (!s) return 'unbekannt'; const [y, m] = s.split('-'); return `${['Jän.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'][+m - 1]} ${y}`; };
 
   let state = { form: {}, kidAges: [], selected: [], answers: {}, step: 1 };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* ohne Speicher weiter */ }
@@ -135,7 +136,8 @@
       <ul>${reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
       <div class="links"><a class="go" href="${esc(ap.url)}" target="_blank" rel="noopener">${esc(ap.label)} ↗</a>
       ${b.info && b.info !== ap.url ? `<a class="info" href="${esc(b.info)}" target="_blank" rel="noopener">Offizielle Infos</a>` : ''}</div>
-      <p class="hint">${ap.online ? 'Online beantragbar' : 'Antrag meist auf Papier oder persönlich'}${ap.note ? ' · ' + esc(ap.note) : ''}</p></div>`;
+      <p class="hint">${ap.online ? 'Online beantragbar' : 'Antrag meist auf Papier oder persönlich'}${ap.note ? ' · ' + esc(ap.note) : ''}</p>
+      <p class="meta">Geprüft: ${esc(fmtMonth(b.checked))}${(b.src || []).map((u, i) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">Quelle ${i + 1}</a>`).join('')}</p></div>`;
   }
   function renderChecks() {
     const p = profile();
@@ -218,6 +220,7 @@
   });
 
   // ---------- Start ----------
+  $('#stand').textContent = fmtMonth(window.DATA_STAND);
   writeForm(); live();
   go(ready() && state.step > 1 ? state.step : 1);
 }
