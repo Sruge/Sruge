@@ -10,7 +10,7 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f = $('#f');
-  const fmtMonth = s => { if (!s) return 'unbekannt'; const [y, m] = s.split('-'); return `${['Jän.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'][+m - 1]} ${y}`; };
+  const fmtMonth = s => { if (!s) return 'unbekannt'; const [y, m] = s.split('-'); return `${['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'][+m - 1]} ${y}`; };
 
   let state = { form: {}, kidAges: [], selected: [], answers: {}, step: 1 };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* ohne Speicher weiter */ }
@@ -98,13 +98,15 @@
     const c = candidates(profile());
     const ids = c.map(x => x.b.id);
     state.selected = state.selected.filter(id => ids.includes(id));
-    const grp = lv => c.filter(x => x.lv === lv);
+    const grp = lv => c.filter(x => x.lv === lv && !x.b.plan);
     let h = '';
+    const plans = c.filter(x => x.b.plan && x.lv >= 2);
+    if (plans.length) h += `<p class="grp">Zu deinen Vorhaben (${plans.length})</p><div class="cards">${plans.map(candCard).join('')}</div>`;
     for (const lv of [3, 2]) {
       const g = grp(lv);
-      if (g.length) h += `<p class="grp"><span class="dot l${lv}"></span>${LABEL[lv]} (${g.length})</p><div class="cards">${g.map(candCard).join('')}</div>`;
+      if (g.length) h += `<p class="grp"><span class="dot l${lv}"></span>${plans.length ? 'Laufende Leistungen: ' : ''}${LABEL[lv]} (${g.length})</p><div class="cards">${g.map(candCard).join('')}</div>`;
     }
-    const rest = grp(1);
+    const rest = c.filter(x => x.lv === 1);
     if (rest.length) h += `<details class="rest"><summary>Eher nicht, aber ansehen (${rest.length})</summary><div class="cards">${rest.map(candCard).join('')}</div></details>`;
     if (!c.length) h = '<p>Mit diesen Angaben haben wir nichts Passendes gefunden. Prüfe Einkommen und Haushalt – oder lass dich bei einer Beratungsstelle beraten.</p>';
     $('#cands').innerHTML = h;
@@ -131,14 +133,17 @@
     }).join('');
   }
   function verdictHtml(b, p) {
-    const { lv, reasons } = evaluate(b, p), ap = b.apply;
+    const { lv, reasons } = evaluate(b, p), ap = applyOf(b, p);
     return `<div class="verdict v${lv}"><span class="stamp">${STAMP[lv]}</span>
       <ul>${reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
       <div class="links"><a class="go" href="${esc(ap.url)}" target="_blank" rel="noopener">${esc(ap.label)} ↗</a>
-      ${b.info && b.info !== ap.url ? `<a class="info" href="${esc(b.info)}" target="_blank" rel="noopener">Offizielle Infos</a>` : ''}</div>
+      ${b.info && b.info !== ap.url ? `<a class="info" href="${esc(b.info)}" target="_blank" rel="noopener">Offizielle Infos</a>` : ''}
+      ${(b.links || []).map(l => `<a class="info" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(host(l.url))}</a>`).join('')}</div>
       <p class="hint">${ap.online ? 'Online beantragbar' : 'Antrag meist auf Papier oder persönlich'}${ap.note ? ' · ' + esc(ap.note) : ''}</p>
-      <p class="meta">Geprüft: ${esc(fmtMonth(b.checked))}${(b.src || []).map((u, i) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">Quelle ${i + 1}</a>`).join('')}</p></div>`;
+      <p class="meta">Geprüft: ${esc(fmtMonth(b.checked))}${(b.src || []).slice(0, 3).map((u, i) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">Quelle ${i + 1}</a>`).join('')}${(b.src || []).length > 3 ? ` · +${b.src.length - 3} weitere` : ''}</p></div>`;
   }
+  const applyOf = (b, p) => (b.applyFor && b.applyFor(p)) || b.apply;
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
   function renderChecks() {
     const p = profile();
     const list = BENEFITS.filter(b => state.selected.includes(b.id) && b.pre(p));
@@ -166,7 +171,7 @@
     const lines = [`Förder-Check (${p.country === 'AT' ? 'Österreich' : 'Deutschland'}, ${p.region}) – unverbindliche Einschätzung`, ''];
     BENEFITS.filter(b => state.selected.includes(b.id) && b.pre(p)).forEach(b => {
       const { lv, reasons } = evaluate(b, p);
-      lines.push(`${b.name}: ${STAMP[lv]}`, ...reasons.map(r => '  – ' + r), `  Antrag: ${b.apply.url}`, '');
+      lines.push(`${b.name}: ${STAMP[lv]}`, ...reasons.map(r => '  – ' + r), `  Antrag: ${applyOf(b, p).url}`, '');
     });
     return lines.join('\n');
   }

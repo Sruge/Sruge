@@ -15,25 +15,21 @@ in Frage kommen – und führt direkt zur offiziellen Antragsseite.
 
 Alle Angaben bleiben im Browser (localStorage), nichts wird gesendet.
 
-## Abgedeckte Leistungen
+## Abgedeckte Leistungen (79)
 
-| Österreich | Deutschland |
-|---|---|
-| Sozialhilfe / Mindestsicherung | Bürgergeld / Grundsicherung für Arbeitsuchende |
-| Wohnbeihilfe | Wohngeld |
-| Familienbeihilfe + Kinderabsetzbetrag | Kindergeld |
-| Kinderbetreuungsgeld | Kinderzuschlag |
-| Unterhaltsvorschuss | Elterngeld |
-| Arbeitslosengeld / Notstandshilfe | Unterhaltsvorschuss |
-| Studienbeihilfe | BAföG |
-| Ausgleichszulage | Berufsausbildungsbeihilfe (BAB) |
-| Rezeptgebührenbefreiung | Arbeitslosengeld I |
-| ORF-Beitrag-Befreiung (+ Strom-Sozialtarif) | Grundsicherung im Alter / bei Erwerbsminderung |
-| Heizkostenzuschuss | Bildung und Teilhabe |
-| Pflegegeld | Rundfunkbeitrag-Befreiung |
-| Behindertenpass & Freibeträge | Pflegegeld |
-| Arbeitnehmerveranlagung (+ Familienbonus) | Schwerbehindertenausweis |
-| | Steuererklärung (Erstattung) |
+**Laufende Leistungen** für Existenzsicherung, Wohnen, Familie, Ausbildung, Arbeit, Alter, Gesundheit und
+Pflege, Gebühren, Mobilität und Steuern. Dazu kommen **Förderungen zu Vorhaben**, die über die
+optionale Frage „Hast du etwas vor?“ eingeblendet werden:
+
+| Vorhaben | Österreich | Deutschland |
+|---|---|---|
+| Bauen/Kaufen | Wohnbauförderung der Länder, Bausparprämie | KfW 300, 308, 297, Landesförderbanken, Wohnungsbauprämie/Wohn-Riester |
+| Sanieren/Energie | Kesseltausch 2026, Sanierungsförderung der Länder, PV (EAG) | KfW-Heizungsförderung 458, BAFA (Beratung, Einzelmaßnahmen), § 35c, PV |
+| E-Auto | Landesförderungen (Bund ausgelaufen) | E-Auto-Förderung 2026 |
+| Gründung | AMS-UGP, NeuFöG, Gründerservice/aws | Gründungszuschuss, Einstiegsgeld, KfW StartGeld |
+| Weiterbildung | Weiterbildungszeit, Fachkräftestipendium, Bildungskonten der Länder | Aufstiegs-BAföG, Bildungsgutschein, SBB-Stipendien, Bildungsschecks der Länder |
+| Kunst & Kultur | KSVF, Verwertungsgesellschaften/SKE, Start- und Arbeitsstipendien | KSK, VG Wort/Bild-Kunst/GEMA, Bundeskulturfonds |
+| Pflege von Angehörigen | Pflegekarenzgeld, Angehörigenbonus, 24-h-Betreuung | Pflegezeit, Pflegeunterstützungsgeld, Darlehen |
 
 ## Starten
 
@@ -42,21 +38,26 @@ Kein Build nötig: `index.html` im Browser öffnen (funktioniert auch per Doppel
 
 ## Aufbau
 
-- `data.js` – der Leistungskatalog. Jede Leistung hat eine Vorprüfung `pre(profil)`, Zusatzfragen `q`,
-  eine Feinprüfung `ev(profil, antworten)` und Links `apply` / `info`. Richtwerte (Regelbedarf,
-  Ausgleichszulagen-Richtsatz, ORF-Grenzen …) stehen oben in den Objekten `DE` und `AT`.
-- `app.js` – Formular, Schritte, Darstellung, Speicherung.
-- `style.css` – Gestaltung.
+- `data/rates.js`: zentrale Richtwerte (`RATES`, jeweils mit `validUntil` und Quelle) und Rechenhilfen (`H`).
+- `data/at.js`, `data/de.js`: die Leistungen. Jede hat
+  - `pre(profil)`: Vorprüfung, liefert `[Stufe 1–3, Begründung]` oder `null` (ausblenden)
+  - `q`: Zusatzfragen (`yn` oder `sel`, optional `show(profil)`)
+  - `ev(profil, antworten)`: Feinprüfung, liefert `[Stufe, [Begründungen]]`
+  - `apply` / `applyFor(profil)`: Antragslink, ggf. je Bundesland; `info`, `links`
+  - `checked`, `src`, optional `until`, `verify`, `plan` (Vorhaben)
+- `app.js`: Formular, Schritte, Darstellung, Speicherung · `style.css`: Gestaltung.
+- `tools/check.mjs`: Wartungs-Check (siehe [WARTUNG.md](WARTUNG.md)).
 
-Neue Leistung = ein weiteres `B.push({...})` in `data.js`.
+Neue Leistung = ein weiteres `B({...})` in `data/at.js` bzw. `data/de.js`.
 
-## Grenzen des MVP & nächste Schritte
+## Aktuell halten
 
-- Die Regeln sind **bewusst grob** (Netto statt Brutto, vereinfachte Freibeträge, Bundesland-Unterschiede
-  bei Sozialhilfe/Wohnbeihilfe nur pauschal). Richtwerte Stand 2026; sie müssen jährlich gepflegt werden.
-- Mehrere Links führen auf Übersichts- bzw. Portalseiten statt direkt auf das Formular. Nächster Schritt:
-  pro Bundesland die konkreten Antragsseiten hinterlegen und regelmäßig automatisch auf Erreichbarkeit prüfen.
-- Bundesland-spezifische Leistungen ausbauen (z. B. Wiener Energiebonus, Schulstartgelder, Familienpässe,
-  Kita-Gebührenbefreiung in DE, Wohnberechtigungsschein).
-- Echte Rechner anbinden bzw. die offiziellen Formeln nachbauen (Wohngeld-Formel, KiZ-Berechnung).
-- Ergebnis als PDF/Checkliste mit benötigten Unterlagen je Antrag.
+Siehe **[WARTUNG.md](WARTUNG.md)**: Richtwerte mit Ablaufdatum, monatlicher automatischer Check mit
+Issue, Jahreskalender und Ablauf einer Aktualisierung.
+
+## Grenzen
+
+- Die Regeln sind bewusst grob (Netto statt Brutto, vereinfachte Freibeträge, Länder-Unterschiede teils
+  pauschal). Offizielle Rechner und Behörden bleiben maßgeblich.
+- Nächste Schritte: Checkliste der Unterlagen je Antrag, mehr Landes- und Gemeindeförderungen,
+  offizielle Formeln für Wohngeld und Kinderzuschlag.

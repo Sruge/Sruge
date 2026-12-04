@@ -103,6 +103,7 @@ const out = [
   `${B.length} Leistungen · Datenstand ${ctx.DATA_STAND || '?'} · ${Object.keys(RATES).length} Richtwerte`, '',
   `## Fehler (${errors.length})`, ...(errors.length ? errors.map(e => '- ' + e) : ['- keine']), '',
   `## Warnungen (${warns.length})`, ...(warns.length ? warns.map(e => '- ' + e) : ['- keine']), '',
+  `## Offene Prüfpunkte (${B.filter(b => b.verify).length})`, ...B.filter(b => b.verify).map(b => `- ${b.id}: ${b.verify}`), '',
   ...(withLinks ? ['<details><summary>Alle Links</summary>', '', ...linkRows.map(l => '    ' + l), '', '</details>'] : []),
 ].join('\n');
 console.log(out);
